@@ -243,6 +243,13 @@ test('pt8b motor usa loanCycle (wiring)', () => {
   assert.match(eng, /currentRound:\s*currentRoundRef\.current/)
 })
 
+test('pt10 HUD rodadas: início 0/N (motor round=1)', () => {
+  const mod = read('src/game/roundDisplay.js')
+  assert.match(mod, /formatRoundProgress/)
+  const app = read('src/App.jsx')
+  assert.match(app, /formatRoundProgress\(round, maxRounds, gameOver\)/)
+})
+
 test('pt9 skip de turno não corta o dado 3D', () => {
   const eng = read('src/game/useTurnEngine.jsx')
   assert.match(eng, /shouldRejectAbsentTurnSkip/)
@@ -251,12 +258,12 @@ test('pt9 skip de turno não corta o dado 3D', () => {
   assert.match(app, /ROLL descartado/)
   assert.match(app, /onAction\(act\)/)
   assert.match(app, /pendingAction: null/)
-  assert.match(app, /sanitizeTurnDeadlineOnHandoff/)
+  assert.match(app, /resolveTurnDeadlineAfterHandoff/)
   const presence = read('src/game/useGamePresenceAutoSkip.js')
   assert.match(presence, /shouldAttemptPresenceAutoSkip/)
   assert.match(presence, /turnLock:/)
   assert.match(presence, /hud-wait|hud-only-wait/)
   assert.doesNotMatch(presence, /reason: 'AUTO_SKIP_OFFLINE'/)
   const timer = read('src/game/useTurnTimerAutoPass.js')
-  assert.match(timer, /shouldArmTimerSkipForTurn/)
+  assert.match(timer, /shouldArmCoordinatorTimer/)
 })
